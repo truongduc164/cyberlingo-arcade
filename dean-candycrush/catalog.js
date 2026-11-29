@@ -377,5 +377,113 @@ const helmetCatalog = [
     "code": "SMI-18",
     "recordId": "helmet_20261103162624_f690d9",
     "photo": "m-SMI261711003095002.webp"
+  },
+  {
+    "sku": "SMI251538002012038",
+    "model": "DESCEND MIPS",
+    "en": "Matte Pink Frost",
+    "zh": "冰霜粉雾面",
+    "code": "SMI-14",
+    "recordId": "helmet_20261103162619_8ba8e2",
+    "photo": "m-SMI251538002012038.webp"
+  },
+  {
+    "sku": "SMI251538003012038",
+    "model": "DESCEND MIPS",
+    "en": "Matte Future Grey / Classic Beige",
+    "zh": "灰蓝土黄色雾面",
+    "code": "SMI-14",
+    "recordId": "helmet_20261103162619_388ebf",
+    "photo": "m-SMI251538003012038.webp"
+  },
+  {
+    "sku": "SMI250836003001001",
+    "model": "ALTUS MIPS EU",
+    "en": "Matte Cirrus Grey",
+    "zh": "冷灰色雾面",
+    "code": "SMI-8",
+    "recordId": "helmet_20261103162620_f80e77",
+    "photo": "m-SMI250836003001001.webp"
+  },
+  {
+    "sku": "SMI251538003012035",
+    "model": "DESCEND MIPS",
+    "en": "Matte Raw / Snow Drift ReNU",
+    "zh": "粉笔黄图案雾面",
+    "code": "SMI-14",
+    "recordId": "helmet_20261103162620_db261b",
+    "photo": "m-SMI251538003012035.webp"
+  },
+  {
+    "sku": "SMI251485003012008",
+    "model": "ACCEL MIPS",
+    "en": "Matte White",
+    "zh": "白色雾面",
+    "code": "SMI-12",
+    "recordId": "helmet_20261103162620_b3f035",
+    "photo": "m-SMI251485003012008.webp"
+  },
+  {
+    "sku": "SMI250697003012005",
+    "model": "LIBERTY MIPS",
+    "en": "Matte Light Lavender",
+    "zh": "薰衣草紫雾面",
+    "code": "SMI-4",
+    "recordId": "helmet_20261103162620_ca7587",
+    "photo": "m-SMI250697003012005.webp"
+  },
+  {
+    "sku": "SMI250697003012003",
+    "model": "LIBERTY MIPS",
+    "en": "Matte Pink Frost",
+    "zh": "冰霜粉雾面",
+    "code": "SMI-4",
+    "recordId": "helmet_20261103162620_5a8a92",
+    "photo": "m-SMI250697003012003.webp"
+  },
+  {
+    "sku": "SMI251485003012009",
+    "model": "ACCEL MIPS",
+    "en": "Matte Blue Aura",
+    "zh": "雾蓝色雾面",
+    "code": "SMI-12",
+    "recordId": "helmet_20261103162620_535302",
+    "photo": "m-SMI251485003012009.webp"
+  },
+  {
+    "sku": "SMI251540003012013",
+    "model": "VANTAGE 2 MIPS",
+    "en": "Matte Cirrus Grey",
+    "zh": "冷灰色雾面",
+    "code": "SMI-15",
+    "recordId": "helmet_20261103162620_f5f13e",
+    "photo": "m-SMI251540003012013.webp"
+  },
+  {
+    "sku": "SMI260697002012002",
+    "model": "LIBERTY MIPS",
+    "en": "Matte Future Grey",
+    "zh": "灰蓝色雾面",
+    "code": "SMI-4",
+    "recordId": "helmet_20261103162620_7e2d58",
+    "photo": "m-SMI260697002012002.webp"
+  },
+  {
+    "sku": "SMI240836003004005",
+    "model": "ALTUS MIPS",
+    "en": "MATTE FATIGUE GREEN/BLACK",
+    "zh": "疲惫绿色雾面",
+    "code": "SMI-8",
+    "recordId": "helmet_20261103162621_b31030",
+    "photo": "m-SMI240836003004005.webp"
+  },
+  {
+    "sku": "BTN261729004014001",
+    "model": "RAIDER 3",
+    "en": "BLACK",
+    "zh": "黑色雾面",
+    "code": "BTN-8",
+    "recordId": "helmet_20261103162622_a95487",
+    "photo": "m-BTN261729004014001.webp"
   }
 ];
