@@ -1,5 +1,6 @@
+importScripts('./dean-candycrush/offline-assets.js');
 const CACHE_PREFIX = 'cyberlingo-arcade-';
-const CACHE_NAME = CACHE_PREFIX + 'v4.4.3-eon-labels';
+const CACHE_NAME = CACHE_PREFIX + 'v4.5.0-eon-orders';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,7 +20,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([...new Set([...CORE_ASSETS, ...HELMET_ASSETS])])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -69,6 +70,14 @@ self.addEventListener('fetch', (event) => {
         }
         return netRes;
       })
-      .catch(() => caches.match(req))
+      .catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        const gameRoot = new URL('./dean-candycrush/', self.registration.scope);
+        if (req.mode === 'navigate' && [gameRoot.pathname, gameRoot.pathname + 'index.html'].includes(url.pathname)) {
+          return (await caches.match(gameRoot.href)) || Response.error();
+        }
+        return Response.error();
+      })
   );
 });
