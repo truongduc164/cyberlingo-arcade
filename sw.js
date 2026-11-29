@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'cyberlingo-arcade-';
-const CACHE_NAME = CACHE_PREFIX + 'v4.3.0-eon-factory-top12';
+const CACHE_NAME = CACHE_PREFIX + 'v4.4.3-eon-labels';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const CORE_ASSETS = [
   './games_v3_top10.js',
   './cyber_streak_engine.js',
   './radical_db_v42.js',
-  './arcade_upgrade_v42.js',
+  './arcade_upgrade_v42.js?v=4.3.0',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -19,16 +19,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      // Do NOT swallow failures silently: a partial precache must be visible
-      // in the console, otherwise the app can ship with an empty offline cache.
-      cache.addAll(CORE_ASSETS).catch((err) => {
-        console.warn('[SW] Precache incomplete:', err);
-      })
-    )
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
