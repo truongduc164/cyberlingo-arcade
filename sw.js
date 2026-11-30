@@ -1,6 +1,6 @@
 importScripts('./dean-candycrush/offline-assets.js');
 const CACHE_PREFIX = 'cyberlingo-arcade-';
-const CACHE_NAME = CACHE_PREFIX + 'v4.5.1-eon-catalog';
+const CACHE_NAME = CACHE_PREFIX + 'v4.5.2-eon-ux';
 const CORE_ASSETS = [
   './',
   './index.html',

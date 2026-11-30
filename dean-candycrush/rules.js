@@ -37,12 +37,12 @@ const HelmetRules = (() => {
     }
     return possible(board) ? board : fresh(count,random);
   }
-  function fall(board,hits,draw) {
+  function fall(board,hits,draw,paths) {
     const removed=new Set(hits), next=board.slice();
     for(let col=0;col<7;col++) {
       let target=42+col;
-      for(let i=target;i>=0;i-=7) if(!removed.has(i)){next[target]=board[i]; target-=7;}
-      for(;target>=0;target-=7) next[target]=draw();
+      for(let i=target;i>=0;i-=7) if(!removed.has(i)){next[target]=board[i]; if(paths)paths.push({from:i,to:target}); target-=7;}
+      for(;target>=0;target-=7) {next[target]=draw(); if(paths)paths.push({from:target-49,to:target});}
     }
     return next;
   }
