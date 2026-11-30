@@ -1,9 +1,10 @@
 importScripts('./dean-candycrush/offline-assets.js');
 const CACHE_PREFIX = 'cyberlingo-arcade-';
-const CACHE_NAME = CACHE_PREFIX + 'v4.5.2-eon-ux';
+const CACHE_NAME = CACHE_PREFIX + 'v4.6.0-arcade-feedback';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './arcade-lobby.css',
   './core_lingo_bank.js',
   './daily_timeline_data.js',
   './arcade_core_v4.js',
@@ -12,7 +13,7 @@ const CORE_ASSETS = [
   './games_v3_top10.js',
   './cyber_streak_engine.js',
   './radical_db_v42.js',
-  './arcade_upgrade_v42.js?v=4.3.0',
+  './arcade_upgrade_v42.js?v=4.6.0',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

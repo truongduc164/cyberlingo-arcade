@@ -1410,14 +1410,6 @@
       document.head.appendChild(st);
     }
 
-    // 8.1 Update Header Pill & Title to v4.3 TOP 12 (+ Nhà Máy EON G179)
-    const pill = document.querySelector('.brand-pill');
-    if (pill) pill.textContent = '🏆 DEAN OPTIMIZE • AAA RETINA + NHÀ MÁY EON v4.3';
-    const title = document.querySelector('.lobby-title');
-    if (title) title.textContent = 'TOP 12 GAME KINH ĐIỂN';
-    const fltAll = document.getElementById('flt-all');
-    if (fltAll) fltAll.textContent = '🏆 Top 12 Đầy Đủ';
-
     // 8.1b Inject Top 1-Tap Quick-Launch Banner for Game Nhà Máy EON (G179) right below .lobby-header
     const lobbyHeader = document.querySelector('.lobby-header');
     if (lobbyHeader && !document.getElementById('v43-eon-top-banner')) {
@@ -1497,6 +1489,17 @@
         <div class="gc-play-btn" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;">▶ VÀO NHÀ MÁY EON NGAY</div>
       `;
       grid.insertBefore(eonCard, grid.firstChild);
+    }
+
+    for (const card of document.querySelectorAll('.arcade-grid div.game-card[onclick], #card-dojo, #card-eon-factory')) {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.onkeydown = event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.click();
+        }
+      };
     }
 
     if (typeof window.filterGames === 'function' && !window.filterGames._v43Patched) {

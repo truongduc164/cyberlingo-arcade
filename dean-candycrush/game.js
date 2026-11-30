@@ -68,7 +68,28 @@ function render(){
     tile.setAttribute('aria-pressed',String(selected===i));
   });
 }
+let feedbackTimer;
+function clearFeedback(){
+  clearTimeout(feedbackTimer);
+  $('matchFeedback').replaceChildren();
+}
+function showFeedback(label, detail, cells, style){
+  clearFeedback();
+  const stamp=document.createElement('div');
+  stamp.className='match-stamp '+style;
+  // Keep the lettering inside the tray even for matches along its edges.
+  const mean=project=>cells.reduce((sum,i)=>sum+project(i),0)/cells.length;
+  const x=cells.length?(mean(i=>i%7)+.5)*100/7:50;
+  const y=cells.length?(mean(i=>Math.floor(i/7))+.5)*100/7:50;
+  stamp.style.setProperty('--x',Math.min(68,Math.max(32,x))+'%');
+  stamp.style.setProperty('--y',Math.min(84,Math.max(16,y))+'%');
+  const title=document.createElement('strong'),score=document.createElement('small');
+  title.textContent=label;score.textContent=detail;stamp.append(title,score);
+  $('matchFeedback').append(stamp);
+  feedbackTimer=setTimeout(clearFeedback,940);
+}
 function start(n,forced){
+  clearFeedback();
   for(const tile of $('tray').children)tile.classList.remove('clear');
   generation++;marks=new Map();level=n;order=Dispatch.order(n,forced);slots=order.slots;counts=Array(catalog.length).fill(0);moves=order.moves;points=0;selected=-1;locked=false;finished=false;paused=false;
   if($('dialog').open)$('dialog').close();
@@ -113,6 +134,7 @@ function start(n,forced){
 }
 function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
 function modal(title,details,buttons){
+  $('dialog').toggleAttribute('data-victory',title==='Giao đủ đơn');
   $('dialogOrder').textContent=$('order').textContent;$('result').textContent=title;$('stats').textContent=details;
   const back=document.createElement('a');back.href='../index.html';back.textContent='Về sảnh';
   $('actions').replaceChildren(...buttons,back);$('dialog').showModal();
@@ -139,7 +161,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function swap(a,b){
   if(locked||finished||paused||!HelmetRules.adjacent(a,b))return;
   selected=-1;const changed=HelmetRules.swapped(board,a,b);let hits=HelmetRules.matches(changed);
-  locked=true;
+  locked=true;clearFeedback();
   const session=generation, first=$('tray').children[a], second=$('tray').children[b];
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const rectA=first.getBoundingClientRect(),rectB=second.getBoundingClientRect();
@@ -162,16 +184,24 @@ async function swap(a,b){
       for(const id of ids)Dispatch.record(id,{matched:Date.now()});
       speech=readGroups(ids);direct=false;
     }
+    let special='';
     if(level>=7){
+      const triggered=hits.find(i=>marks.has(i));
+      if(triggered!==undefined)special={row:'Quét hàng!',column:'Quét cột!',crate:'Mở kiện!'}[marks.get(triggered)];
       const result=specialWave(board,hits,marks,wave===1?[b,a]:[],level>=8);
       marks=result.after;hits=result.removed;
     }
-    $('hint').textContent=wave===1?'Thu '+hits.length+' mũ':'Liên hoàn ×'+wave+' · +'+hits.length+' mũ';
+    const chain=wave>1;
+    const label=chain?'Liên hoàn ×'+wave:special||(hits.length===3?'Ghép ba!':'Thu '+hits.length+' mũ!');
+    const earned=hits.length*10;
+    const detail=(chain&&special?special+' · ':'')+'+'+earned+' điểm';
+    showFeedback(label,detail,hits,chain?'chain':'match');
+    $('hint').textContent=label+' · '+detail;
     for(const i of hits)$('tray').children[i].classList.add('clear');
     await wait(170);while(paused&&session===generation)await wait(80);if(session!==generation)return;
     for(const i of hits){counts[slots[board[i]]]++;$('tray').children[i].classList.remove('clear')}
 
-    points+=hits.length*10;
+    points+=earned;
     const paths=[];
     board=HelmetRules.fall(board,hits,draw,paths);render();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -183,9 +213,13 @@ async function swap(a,b){
     }
     await wait(145);if(session!==generation)return;hits=HelmetRules.matches(board);
   }
-  $('hint').textContent='Đã thu mũ. Chạm hai ô cạnh nhau hoặc vuốt để ghép tiếp.';
+  // Keep the last score available after its animated stamp fades.
   const won=goalEntries().every(([id,n])=>counts[id]>=n);
-  if(won||moves===0){await speech;if(session!==generation)return;settle(won);}
+  if(won){
+    showFeedback('Đủ đơn!',points+' điểm',[],'complete');
+    $('hint').textContent='Đã soạn đủ tất cả mẫu mũ.';
+  }
+  if(won||moves===0){await Promise.all([speech,won?wait(800):Promise.resolve()]);if(session!==generation)return;settle(won);}
   else if(!HelmetRules.possible(board)){marks.clear();board=HelmetRules.fresh(types());render();$('hint').textContent='Đã xếp lại khay. Bạn giữ nguyên số lượt.'}
   locked=false;
 }

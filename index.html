@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CyberArcade" />
   <meta name="theme-color" content="#060b18" />
-  <title>CyberLingo Arcade PRO v4.3 — Top 12 Game Kinh Điển + Nhà Máy EON G179 & Võ Đài Bộ Thủ (AAA Retina + SRS)</title>
+  <title>CyberLingo Arcade · Sảnh trò chơi</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -1302,17 +1302,20 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
     }
   </style>
+  <link rel="stylesheet" href="./arcade-lobby.css">
 </head>
 <body>
   <div id="app-shell">
     <!-- ================= ARCADE LOBBY ================= -->
     <section id="screen-lobby">
-      <div class="lobby-header">
-        <div class="brand-pill">🏆 DEAN OPTIMIZE • AAA RETINA + SMART SRS v4.0</div>
-        <h1 class="lobby-title">TOP 10 GAME KINH ĐIỂN</h1>
-        <p class="lobby-sub">Đồ Họa Retina Sắc Nét • Ôn Từ Hay Sai Tự Động • Giọng Bản Xứ</p>
-      <nav aria-label="Truy cập nhanh trò chơi" style="margin:10px 0 4px"><a href="./dean-candycrush/index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fffbed;color:#244339;border-radius:7px;font-weight:750;text-decoration:none">Ghép Mũ EON →</a></nav></div>
-
+      <header class="lobby-header">
+        <div class="arcade-mast"><h1 class="lobby-title">CyberLingo Arcade</h1><span class="arcade-maker">DEAN OPTIMIZE</span></div>
+        <a class="arcade-feature" href="./dean-candycrush/index.html">
+          <div><strong>Ghép Mũ EON</strong><p>Ghép ba mũ cùng mẫu, nghe màu bằng tiếng Trung hoặc tiếng Anh.</p><span>Vào bàn ghép →</span></div>
+          <img src="./dean-candycrush/helmet-1.webp" alt="">
+        </a>
+      </header>
+      <details class="arcade-study"><summary>Sổ tay, tiến độ và cài đặt</summary>
       <!-- Daily Streak, Goal Ring & Quests Hub -->
       <div class="streak-quest-card">
         <div class="sq-top-row">
@@ -1366,11 +1369,12 @@
         </div>
       </div>
 
-      <!-- Genre Filter -->
+      </details>
+      <h2 class="arcade-library">Thư viện trò chơi</h2>
       <div class="filter-tabs">
-        <button class="filter-tab active" id="flt-all" onclick="filterGames('all')">🏆 Top 10 Đầy Đủ</button>
-        <button class="filter-tab" id="flt-action" onclick="filterGames('action')">🔥 Phản Xạ Hành Động</button>
-        <button class="filter-tab" id="flt-brain" onclick="filterGames('brain')">🧠 Ngắm Bắn & Ghép Từ</button>
+        <button class="filter-tab active" id="flt-all" aria-pressed="true" onclick="filterGames('all')">Tất cả</button>
+        <button class="filter-tab" id="flt-action" aria-pressed="false" onclick="filterGames('action')">Phản xạ</button>
+        <button class="filter-tab" id="flt-brain" aria-pressed="false" onclick="filterGames('brain')">Tư duy</button>
       </div>
 
       <!-- Top 10 Definitive Classic Cartridges -->
@@ -1490,6 +1494,7 @@
       </div>
 
       <a class="switch-bird-link" style="border-color:rgba(52,211,153,0.65);background:linear-gradient(135deg,rgba(5,150,105,0.28),rgba(15,23,42,0.95));color:#a7f3d0;" href="https://truongduc164.github.io/factory-eon/">🏭 Vào <b>Game Nhà Máy EON (Factory G179)</b> — RPG 7 Sàn • 17 Khu QA/QC</a>
+      <a class="switch-bird-link" href="./escape-room/index.html">Mở Phòng Thoát Hiểm AI →</a>
       <a class="switch-bird-link" href="https://truongduc164.github.io/cyberbird-lingo/">
         🦅 Chuyển sang bản chính <b>CyberBird Lingo PRO</b> (Bay Vượt Cổng)
       </a>
@@ -1726,7 +1731,9 @@
 
     function filterGames(genre) {
       ['all', 'action', 'brain'].forEach((g) => {
-        document.getElementById('flt-' + g).classList.toggle('active', g === genre);
+        const tab = document.getElementById('flt-' + g);
+        tab.classList.toggle('active', g === genre);
+        tab.setAttribute('aria-pressed', String(g === genre));
       });
       document.querySelectorAll('.game-card').forEach((card) => {
         if (genre === 'all' || card.dataset.genre === genre) {
@@ -3547,7 +3554,7 @@
   <script src="games_v3_top10.js"></script>
   <script src="cyber_streak_engine.js"></script>
   <script src="radical_db_v42.js"></script>
-  <script src="arcade_upgrade_v42.js?v=4.3.0"></script>
+  <script src="arcade_upgrade_v42.js?v=4.6.0"></script>
   <script>
     refreshHighScoresUI();
     updateLobbyDigest();
